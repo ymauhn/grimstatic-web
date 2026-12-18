@@ -134,11 +134,29 @@ if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduce
 <section id="community" class="community rise">
 <div><div class="kicker"><span data-pt>Comunidade</span><span data-en>Community</span></div>
 <h2 data-en>Between rounds</h2><h2 data-pt>Entre rodadas</h2>
-<p class="body" data-en>Join Grim Static on Roblox for Zombie Invasion playtests and events.</p>
-<p class="body" data-pt>Entre na Grim Static na Roblox para acompanhar os testes e eventos de Zombie Invasion.</p></div>
+<p class="body" data-en>Join the Grim Static community on Roblox for playtests and events. Find your Zombie Invasion squad on Discord.</p>
+<p class="body" data-pt>Entre na comunidade Grim Static na Roblox para acompanhar testes e eventos. Encontre seu time de Zombie Invasion no Discord.</p></div>
 <ul class="channels">
 <li><a href="https://www.roblox.com/communities/718909585/Grim-Static" target="_blank" rel="noopener noreferrer"><strong>Roblox <span aria-hidden="true">↗</span></strong><small data-en>Join the community</small><small data-pt>Entrar na comunidade</small></a></li>
-</ul></section>
+<li data-invite-until="2027-01-13T00:00:00-03:00"><a href="https://discord.com/invite/GqEU2upXA" target="_blank" rel="noopener noreferrer"><strong>Discord <span aria-hidden="true">↗</span></strong><small data-en>Zombie Invasion server</small><small data-pt>Servidor de Zombie Invasion</small></a></li>
+</ul>
+<script>
+(() => {
+  const link = document.querySelector('[data-invite-until]');
+  if (!link) return;
+  function checkInvite() {
+    if (Date.now() < Date.parse(link.dataset.inviteUntil)) return;
+    link.hidden = true;
+    link.querySelector('a').removeAttribute('href');
+    const section = document.querySelector('#community');
+    section.querySelector('p[data-en]').textContent = 'Join Grim Static on Roblox for Zombie Invasion playtests and events.';
+    section.querySelector('p[data-pt]').textContent = 'Entre na Grim Static na Roblox para acompanhar os testes e eventos de Zombie Invasion.';
+  }
+  checkInvite();
+  window.addEventListener('pageshow', checkInvite);
+  document.addEventListener('visibilitychange', checkInvite);
+})();
+</script></section>
 </main>
 <footer><div class="foot"><img src="media/Simbolo.svg" alt="">Grim Static</div><a href="#top"><span data-en>Back to top ↑</span><span data-pt>Voltar ao topo ↑</span></a></footer>
 </div>
