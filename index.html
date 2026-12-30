@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#090C0C">
 <title>Grim Static — ONE MORE ROUND. | Survive the Zombie Invasion</title>
 <link rel="icon" href="media/Simbolo.svg">
-<meta name="description" content="Grim Static makes games on Roblox for friends who always want one more round. Watch the trailer for Survive the Zombie Invasion.">
+<meta name="description" content="Grim Static makes games on Roblox for friends who always want one more round. Play Survive the Zombie Invasion and Mine Your Animals and Duel.">
 <meta property="og:title" content="Grim Static — ONE MORE ROUND.">
 <meta property="og:description" content="Meet the squad in Survive the Zombie Invasion. Co-op survival on Roblox.">
 <meta property="og:image" content="https://grimstatic.com/media/2-esquadrao.jpg">
@@ -14,20 +14,21 @@
 <link rel="canonical" href="https://grimstatic.com/">
 
 <link rel="preload" href="media/Logo.svg" as="image">
-<link rel="preload" href="media/2-esquadrao.jpg" as="image">
+<link rel="preload" href="media/squad.webp" as="image">
 <script>
+if ('IntersectionObserver' in window) document.documentElement.classList.add('defer-studio');
 if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const root = document.documentElement;
   root.classList.add('boot');
   window.bootGuard = setTimeout(() => root.classList.remove('boot','arrival'), 4300);
 }
 </script>
-<link rel="stylesheet" href="site.css"></head><body id="top">
+<link rel="stylesheet" href="site.css?v=dec25"></head><body id="top"><a class="jump-main" href="#game"><span data-en>Skip to films</span><span data-pt>Ir para os vídeos</span></a>
 <div class="boot-screen" id="splash">
  <div class="signal" aria-hidden="true"></div>
  <div class="signature">
   <div class="identity">
-   <img src="media/Logo.svg" alt="Grim Static" fetchpriority="high">
+   <img src="media/Logo.svg" alt="grim static" fetchpriority="high">
    <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
   </div>
   <div class="fader" aria-hidden="true"><b></b></div>
@@ -43,35 +44,59 @@ if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduce
 <div class="wrap"><div class="read" aria-hidden="true"></div>
 <header>
 <a class="brand" href="#top"><img src="media/Logo.svg" alt="Grim Static"></a>
-<nav id="nav"><a href="#game"><span data-en>Games</span><span data-pt>Jogos</span></a><a href="#screens"><span data-en>Gameplay</span><span data-pt>Telas</span></a><a href="#bench"><span data-pt>Oficina</span><span data-en>Workshop</span></a><a href="#studio"><span data-en>Studio</span><span data-pt>Estúdio</span></a><a href="#community"><span data-en>Community</span><span data-pt>Comunidade</span></a></nav>
-<div class="right"><button id="motion" aria-pressed="false" aria-label="Pause motion / Pausar movimento" title="Motion / Movimento"><b>Ⅱ</b></button><div class="lang"><button lang="en" data-lang="en" aria-pressed="true" aria-label="English">EN</button>/<button lang="pt-BR" data-lang="pt-BR" aria-pressed="false" aria-label="Português do Brasil">PT</button></div>
+<nav id="nav"><a href="#nextworld">Mine Your Animals</a><a href="#game"><span data-en>Films</span><span data-pt>Vídeos</span></a><a href="#maps"><span data-en>Maps</span><span data-pt>Mapas</span></a><a href="#bench"><span data-pt>Oficina</span><span data-en>Workshop</span></a><a href="#studio"><span data-en>Studio</span><span data-pt>Estúdio</span></a><a href="#community"><span data-en>Community</span><span data-pt>Comunidade</span></a></nav>
+<div class="right"><button id="motion" aria-pressed="false" aria-label="Pause motion / Pausar movimento" title="Motion / Movimento"><b>Ⅱ</b></button><div class="lang"><button lang="en" data-lang="en" aria-pressed="true" aria-label="EN · English">EN</button>/<button lang="pt-BR" data-lang="pt-BR" aria-pressed="false" aria-label="PT · Português do Brasil">PT</button></div>
 <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button></div>
 </header>
 <main>
 <section class="hero">
-<div class="heroArt" aria-hidden="true"><div class="pan"><img class="baseArt" src="media/2-esquadrao.jpg" alt="" fetchpriority="high"><img class="layer hunter" src="media/2-esquadrao.jpg" style="clip-path:url(#hero-hunter)" alt=""><img class="layer soldier" src="media/2-esquadrao.jpg" style="clip-path:url(#hero-soldier)" alt=""><img class="layer doc" src="media/2-esquadrao.jpg" style="clip-path:url(#hero-doc)" alt=""></div></div><div class="glint"></div><canvas id="dust" aria-hidden="true"></canvas>
+<div class="heroArt" aria-hidden="true"><div class="pan"><img class="baseArt" src="media/squad.webp" alt="" fetchpriority="high"><img class="layer hunter" src="media/squad.webp" style="clip-path:url(#hero-hunter)" alt=""><img class="layer soldier" src="media/squad.webp" style="clip-path:url(#hero-soldier)" alt=""><img class="layer doc" src="media/squad.webp" style="clip-path:url(#hero-doc)" alt=""></div></div><div class="glint"></div><canvas id="dust" aria-hidden="true"></canvas>
 <div class="heroCopy">
-<div class="test"><span data-en>Private test</span><span data-pt>Teste privado</span></div>
+<div class="test"><span data-en>On Roblox</span><span data-pt>No Roblox</span></div>
 <h1 aria-label="Survive the Zombie Invasion"><span>Survive the</span><span>Zombie</span><span>Invasion</span></h1>
 <p class="subtitle" data-en>Co-op survival on Roblox</p><p class="subtitle" data-pt>Sobrevivência cooperativa no Roblox</p>
-<div class="launch"><button class="cta" id="watch"><span data-en>▶ &nbsp; Watch trailer</span><span data-pt>▶ &nbsp; Ver trailer</span></button><a href="#game" class="see" id="introJump"><span data-en>The opening</span><span data-pt>A abertura</span> ↓</a></div>
+<div class="launch"><a id="liveLink" class="cta" hidden target="_blank" rel="noopener noreferrer"><span data-en>Play on Roblox ↗</span><span data-pt>Jogar no Roblox ↗</span></a><button class="cta" id="watch"><span data-en>▶ &nbsp; Watch trailer</span><span data-pt>▶ &nbsp; Ver trailer</span></button><a href="#game" class="see" id="introJump"><span data-en>The opening</span><span data-pt>A abertura</span> ↓</a></div>
+<a href="#nextworld" class="see" id="otherGame"><span data-en>Our other game: Mine Your Animals and Duel ↓</span><span data-pt>Nosso outro jogo: Mine Your Animals and Duel ↓</span></a>
 </div>
 </section>
 <div class="tape" aria-hidden="true"><span>ONE MORE ROUND.</span><span>ONE MORE ROUND.</span><span>ONE MORE ROUND.</span><span>ONE MORE ROUND.</span><span>ONE MORE ROUND.</span><span>ONE MORE ROUND.</span><span>ONE MORE ROUND.</span><span>ONE MORE ROUND.</span><span>ONE MORE ROUND.</span></div><section id="game" class="cinema">
 <div class="filmhead rise"><div><div class="kicker">Survive the Zombie Invasion</div><h2 data-pt>Em cartaz</h2><h2 data-en>Now showing</h2></div>
-<div class="switch" aria-label="Videos"><button aria-pressed="true" aria-controls="film0" data-slide="0">01 <i></i> Trailer</button><button aria-pressed="false" aria-controls="film1" data-slide="1">02 <i></i> <span data-en>Opening</span><span data-pt>Abertura</span></button></div></div>
-<div class="rail" tabindex="0" aria-label="Trailer &amp; A Dose">
-<article class="film" id="film0"><div class="projection"><video playsinline controls preload="none" aria-label="Survive the Zombie Invasion" poster="media/5-janela.jpg"></video><button class="cover" id="preview" aria-label="Play trailer / Ver trailer"><img src="media/5-janela.jpg" alt=""><span class="play"></span></button></div>
-<div class="credits"><h3>Survive the Zombie Invasion</h3><span>01:00</span></div>
-<p data-pt>Trailer de gameplay · Cinco mapas, uma horda e mais uma rodada.</p><p data-en>Gameplay trailer · Five maps, one horde and one more round.</p></article>
+<div class="switch" aria-label="Videos"><button aria-pressed="true" aria-controls="film0" data-slide="0">01 <i></i> Trailer</button><button aria-pressed="false" aria-controls="film1" data-slide="1">02 <i></i> <span data-en>Opening</span><span data-pt>Abertura</span></button><button aria-pressed="false" aria-controls="film2" data-slide="2">03 <i></i> <span data-en>Short</span><span data-pt>Curta</span></button></div></div>
+<div class="rail" role="region" tabindex="0" aria-label="Trailer, The Dose, One More Round">
+<article class="film" id="film0"><div class="projection"><video playsinline controls preload="none" aria-label="Survive the Zombie Invasion" poster="media/window.webp"></video><button class="cover" id="preview" aria-label="Play trailer / Ver trailer"><img src="media/window.webp" alt=""><span class="play"></span></button></div>
+<div class="credits"><h3>Survive the Zombie Invasion</h3><span>00:39</span></div>
+<p data-pt>Trailer com animação, partidas reais e cenas dirigidas no jogo.</p><p data-en>Trailer with animation, gameplay and in-engine cinematics.</p></article>
 <article class="film" id="film1"><div class="projection"><video playsinline controls preload="none" aria-label="A Dose" poster="media/dose.jpg" src="media/dose.mp4"></video><button class="cover" aria-label="Play opening / Ver abertura"><img loading="lazy" src="media/dose.jpg" alt=""><span class="play"></span></button></div>
 <div class="credits"><h3 data-pt>A Dose</h3><h3 data-en>The Dose</h3><span>00:53</span></div>
-<p data-pt>Cinemática de abertura · O que aconteceu na noite do apagão?</p><p data-en>Opening cinematic · What happened the night the power went out?</p></article></div>
+<p data-pt>Cinemática de abertura · O que aconteceu na noite do apagão?</p><p data-en>Opening cinematic · What happened the night the power went out?</p></article>
+<article class="film" id="film2"><div class="projection"><video playsinline controls preload="none" aria-label="One More Round" poster="media/loop.webp"></video><button class="cover" aria-label="Watch the short / Ver o curta"><img loading="lazy" src="media/loop.webp" alt=""><span class="play"></span></button></div>
+<div class="credits"><h3>One More Round</h3><span>00:48</span></div>
+<p data-pt>Curta animado. Não é gameplay. Quatro amigos dizem “última”. O Cientista ouve outra coisa.</p><p data-en>Animated short. Not gameplay. Four friends call it a night. The Scientist hears something else.</p></article></div>
 <div class="filmfoot"><div class="scrub"><b></b></div><button class="arrow" data-jump="-1" aria-label="Previous / Anterior">←</button><button class="arrow" data-jump="1" aria-label="Next / Próximo">→</button></div>
+</section>
+<section id="maps" class="rounds">
+ <div class="round-intro rise">
+  <div><div class="kicker"><span data-en>Five base maps</span><span data-pt>Cinco mapas de base</span></div>
+  <h2 data-en>Pick your ground.</h2><h2 data-pt>Escolha a arena.</h2></div>
+  <div class="round-tally"><div><b>04</b><span data-en>BOSS FIGHTS</span><span data-pt>BATALHAS DE CHEFE</span></div><div><b>24</b><span data-en>BASE WEAPONS</span><span data-pt>ARMAS DE BASE</span></div></div>
+ </div>
+ <div class="round-grid">
+  <div id="round-picks" role="group" aria-label="Choose a map / Escolha um mapa"></div>
+  <div id="round-live">
+   <div class="round-screen">
+    <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+    <button type="button" class="round-toggle"></button>
+   </div>
+   <div class="round-notes" role="status" aria-atomic="true">
+    <div class="round-data"><span id="round-people"></span><b id="round-boss"></b></div>
+    <p id="round-copy"></p>
+   </div>
+  </div>
+ </div>
 </section>
 <section class="ingame" id="screens">
  <div class="gamehead rise">
-  <div><p class="kicker"><span data-pt>Telas da versão de testes</span><span data-en>Playtest footage</span></p>
+  <div><p class="kicker"><span data-pt>Telas do jogo</span><span data-en>In-game footage</span></p>
   <h2 data-pt>Da base à horda.</h2><h2 data-en>From base to battle.</h2></div>
   <div class="turns"><strong id="screenCount">01 / 07</strong><button class="arrow" data-pic="-1" aria-label="Previous screen / Tela anterior">←</button><button class="arrow" data-pic="1" aria-label="Next screen / Próxima tela">→</button></div>
  </div>
@@ -80,7 +105,7 @@ if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduce
   <figure class="shot">
    <div class="scene" id="scene">
      <img src="media/game/lobby-livre.webp" id="still" loading="lazy" alt="">
-     <video id="boxclip" hidden playsinline muted preload="none" poster="media/game/farol.webp" controls src="media/game/farol.mp4" aria-label="Mystery Box / Caixa Misteriosa"></video>
+     <video id="boxclip" hidden playsinline muted preload="none" data-poster="media/game/farol.webp" controls src="media/game/farol.mp4" aria-label="Mystery Box / Caixa Misteriosa"></video>
      <button type="button" class="expand" aria-label="Enlarge / Ampliar"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
    </div>
    <figcaption class="caption" aria-live="polite"></figcaption>
@@ -124,21 +149,22 @@ if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduce
 <div>
 <div class="kicker"><span data-en>Our studio</span><span data-pt>Nosso estúdio</span></div>
 <h2>ONE MORE<br>ROUND.</h2>
-<p class="body" data-en>Grim Static makes games on Roblox for friends who say “last round” and then play three more. Survive the Zombie Invasion is our first game.</p>
-<p class="body" data-pt>A Grim Static faz jogos no Roblox pra turma que diz “é a última” e joga mais três. Survive the Zombie Invasion é o nosso primeiro jogo.</p>
+<p class="body" data-en>Grim Static makes games on Roblox for friends who say “last round” and then play three more. </p>
+<p class="body" data-pt>A grim static faz jogos no Roblox pra turma que diz “é a última” e joga mais três. </p>
 <button type="button" class="repeatLogo"><span aria-hidden="true">↻</span> <span data-pt>Rever entrada do site</span><span data-en>Replay site intro</span></button>
 
 </div>
 <figure><video controls playsinline preload="none" poster="media/Abertura.png" aria-label="Grim Static • Espectro" src="media/B-Espectro.mp4"></video><figcaption><span data-en>Grim Static • Studio intro</span><span data-pt>Grim Static • Vinheta</span><span>00:03</span></figcaption></figure>
 </section>
+<section id="nextworld" hidden><a id="visitMine" href="mine-your-animals-and-duel/"><div><div class="kicker"><span data-en>Also out now</span><span data-pt>Também no ar</span></div><h2>Mine Your Animals and Duel</h2><p data-en>Break a rock. Hatch an egg. Challenge Pip.</p><p data-pt>Quebre uma rocha. Choque um ovo. Desafie o Pip.</p></div><img src="mine-your-animals-and-duel/media/share.webp" alt="" loading="lazy" width="1200" height="630"><span aria-hidden="true" class="enter-mine">↗</span></a></section>
 <section id="community" class="community rise">
 <div><div class="kicker"><span data-pt>Comunidade</span><span data-en>Community</span></div>
 <h2 data-en>Between rounds</h2><h2 data-pt>Entre rodadas</h2>
-<p class="body" data-en>Join the Grim Static community on Roblox for playtests and events. Find a squad for Survive the Zombie Invasion on Discord.</p>
-<p class="body" data-pt>Entre na comunidade Grim Static na Roblox para acompanhar testes e eventos. Encontre seu time para jogar Survive the Zombie Invasion no Discord.</p></div>
+<p class="body" data-en>Join the Grim Static community on Roblox for updates and events. Find a squad or your next duel on Discord.</p>
+<p class="body" data-pt>Entre na comunidade Grim Static na Roblox para acompanhar novidades e eventos. Encontre seu time ou seu próximo duelo no Discord.</p></div>
 <ul class="channels">
 <li><a href="https://www.roblox.com/communities/718909585/Grim-Static" target="_blank" rel="noopener noreferrer"><strong>Roblox <span aria-hidden="true">↗</span></strong><small data-en>Join the community</small><small data-pt>Entrar na comunidade</small></a></li>
-<li data-invite-until="2027-01-13T00:00:00-03:00"><a href="https://discord.com/invite/GqEU2upXA" target="_blank" rel="noopener noreferrer"><strong>Discord <span aria-hidden="true">↗</span></strong><small data-en>Survive the Zombie Invasion server</small><small data-pt>Servidor de Survive the Zombie Invasion</small></a></li>
+<li data-invite-until="2027-01-13T00:00:00-03:00"><a href="https://discord.com/invite/GqEU2upXA" target="_blank" rel="noopener noreferrer"><strong>Discord <span aria-hidden="true">↗</span></strong><small data-en>Join the Grim Static server</small><small data-pt>Entrar no servidor da Grim Static</small></a></li>
 </ul>
 <script>
 (() => {
@@ -149,8 +175,8 @@ if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduce
     link.hidden = true;
     link.querySelector('a').removeAttribute('href');
     const section = document.querySelector('#community');
-    section.querySelector('p[data-en]').textContent = 'Join Grim Static on Roblox for Survive the Zombie Invasion playtests and events.';
-    section.querySelector('p[data-pt]').textContent = 'Entre na Grim Static na Roblox para acompanhar os testes e eventos de Survive the Zombie Invasion.';
+    section.querySelector('p[data-en]').textContent = 'Join the Grim Static community on Roblox for updates and events.';
+    section.querySelector('p[data-pt]').textContent = 'Entre na comunidade Grim Static na Roblox para acompanhar novidades e eventos.';
   }
   checkInvite();
   window.addEventListener('pageshow', checkInvite);
@@ -158,7 +184,17 @@ if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduce
 })();
 </script></section>
 </main>
-<footer><div class="foot"><img src="media/Simbolo.svg" alt="">Grim Static</div><a href="#top"><span data-en>Back to top ↑</span><span data-pt>Voltar ao topo ↑</span></a></footer>
+<footer><div class="foot"><img src="media/Simbolo.svg" alt="">grim static</div><a href="#top"><span data-en>Back to top ↑</span><span data-pt>Voltar ao topo ↑</span></a></footer>
 </div>
 
-<script src="site.js"></script></body></html>
+<template id="holiday-tab">
+ <button aria-pressed="false" aria-controls="film3" data-slide="3">04 <i></i> <span data-en>Holiday</span><span data-pt>Natal</span></button>
+</template>
+<template id="holiday-film">
+ <article class="film" id="film3">
+  <div class="projection"><video playsinline controls preload="none" aria-label="Sleigh Bells" poster="media/sleigh-bells.webp"></video><button class="cover" aria-label="Watch the holiday trailer / Ver o trailer de Natal"><img loading="lazy" src="media/sleigh-bells.webp" alt=""><span class="play"></span></button></div>
+  <div class="credits"><h3>Sleigh Bells</h3><span>00:26</span></div>
+  <p data-pt>Natal no Shopping Azevinho · Os sinos tocam. O Noel já está na praça.</p><p data-en>Christmas at Holly Mall · The bells are ringing. Old Nick is already here.</p>
+ </article>
+</template>
+<script src="release.js?v=dec25"></script><script src="tracks.js?v=dec25"></script><script src="site.js?v=dec25"></script></body></html>

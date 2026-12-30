@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11182b">
+<title>Mine Your Animals and Duel | grim static</title>
+<meta name="description" content="Mine gems, hatch magical animals and build a team for turn-based duels on Roblox. Meet all 31 animals in the interactive album from grim static.">
+<link rel="canonical" href="https://grimstatic.com/mine-your-animals-and-duel/">
+<meta property="og:title" content="Mine Your Animals and Duel | grim static">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Follow a gem from the mine to the arena. Explore the map, try the egg lab and find your favorite animal.">
+<meta property="og:image" content="https://grimstatic.com/mine-your-animals-and-duel/media/share.webp">
+<meta property="og:image:alt" content="Mine Your Animals and Duel overlooking the mine gate">
+<meta property="og:url" content="https://grimstatic.com/mine-your-animals-and-duel/">
+<link rel="icon" href="../media/Simbolo.svg">
+<link rel="preload" href="media/map/hollow.webp" as="image" fetchpriority="high">
+<script>
+  if (location.protocol !== 'file:') {
+    for (const family of ['lilitaone', 'nunito']) {
+      const font = document.createElement('link');
+      Object.assign(font, {rel:'preload', href:'media/fonts/' + family + '.woff2', as:'font', type:'font/woff2', crossOrigin:'anonymous'});
+      document.head.append(font);
+    }
+  }
+</script>
+<link rel="preload" href="media/identity.webp" as="image" imagesrcset="media/identity-s.webp 700w, media/identity.webp 1232w" imagesizes="(max-width:740px) min(408px,86vw), (max-width:1400px) 42vw,580px">
+
+<link rel="stylesheet" href="album.css">
+<script>
+  const chosenLanguage = new URLSearchParams(location.search).get('lang');
+  document.documentElement.lang = (chosenLanguage === 'pt' || (!chosenLanguage && /^pt/i.test(navigator.language))) ? 'pt-BR' : 'en';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('still');
+</script>
+<script src="guide.js" defer></script>
+<script src="release.js" defer></script>
+<script src="album.js" defer></script>
+</head>
+<body id="top">
+<a class="jump" href="#story"><span data-en>Skip to the game guide</span><span data-pt>Ir ao guia do jogo</span></a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true" focusable="false">
+ <defs>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M5 3q0-2 2-1l15 9q1.5 1 0 2L7 22q-2 1-2-1Z"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 .8 5M3 5v6h6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="turn" viewBox="0 0 24 24"><path d="M22 12c0-3-4.5-5-10-5S2 9 2 12s4.5 5 10 5h4m-3-3 3 3-3 3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="star" viewBox="0 0 40 40"><path d="M18 0h4v9h4v5h5v4h9v4h-9v4h-5v5h-4v9h-4v-9h-4v-5H9v-4H0v-4h9v-4h5V9h4z"/></symbol>
+  <symbol id="cloud" viewBox="0 0 244 68"><path fill="#b1e1ff" d="M0 42h24V25h60V11h82v17h32v11h46v21h-39v8H41v-6H0z"/><path fill="#fffef5" d="M0 39h24V20h60V0h82v21h32v14h46v17h-39v7H41v-6H0Z"/><path fill="#eef9ff" d="M0 52h64V40h58v-9h44V20h32v15h46v17h-39v8H41v-7H0Z"/></symbol>
+ </defs>
+</svg>
+<header class="mast">
+ <div class="mast-inner">
+  <a class="studio" href="../index.html"><img src="../media/Logo.svg" width="1200" height="340" alt="grim static"></a>
+  <nav id="navigation">
+   <a href="#story"><span data-en>How to play</span><span data-pt>Como jogar</span></a>
+   <a href="#album"><span data-en>Album</span><span data-pt>Álbum</span></a>
+   <a href="#map"><span data-en>Mine map</span><span data-pt>Mapa da mina</span></a>
+   <a href="#eggs"><span data-en>Egg lab</span><span data-pt>Ovos</span></a>
+   <a href="#mutations" class="mutation-link"><span data-en>Mutations</span><span data-pt>Mutações</span></a>
+   <a href="#duel"><span data-en>Duels</span><span data-pt>Duelos</span></a>
+   <a href="#farm"><span data-en>Farm</span><span data-pt>Fazenda</span></a>
+   <a href="#cinema" class="pip-link" hidden><svg aria-hidden="true"><use href="#play"/></svg><span data-en>Short film</span><span data-pt>Curta</span></a>
+   <a href="#parents" class="mob"><span data-en>For parents</span><span data-pt>Para pais</span></a>
+  </nav>
+  <div class="preferences">
+   <button type="button" id="motion" class="icon motion" aria-pressed="false" aria-label="Pause motion" data-label="Pause motion|Pausar movimento">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><g class="pause-mark"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></g><use class="play-mark" href="#play"/></svg>
+   </button>
+   <div class="langs"><button type="button" lang="en" data-lang="en" aria-pressed="true" aria-label="EN · English">EN</button><button type="button" lang="pt-BR" data-lang="pt" aria-pressed="false" aria-label="PT · Português do Brasil">PT</button></div>
+   <button type="button" class="icon toggle mob" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="opening" aria-labelledby="game">
+  <div class="sunrise" aria-hidden="true">
+   <div class="rays"></div>
+   <img class="vista" alt="" width="512" height="288" fetchpriority="high" src="media/map/hollow.webp"><div class="clouds"><svg><use href="#cloud"/></svg><svg><use href="#cloud"/></svg><svg><use href="#cloud"/></svg><svg><use href="#cloud"/></svg></div>
+  </div>
+  <div class="shell stage">
+   <div class="introduce">
+    <h1 id="game"><img src="media/identity.webp" srcset="media/identity-s.webp 700w, media/identity.webp 1232w" sizes="(max-width:740px) min(408px,86vw), (max-width:1400px) 42vw,580px" alt="Mine Your Animals and Duel" width="1232" height="504" fetchpriority="high"></h1>
+    <p class="hook"><span data-en>Mine a gem. Hatch a friend.<br>Take on the arena.</span><span data-pt>Minere uma gema. Faça um amigo.<br>Encare a arena.</span></p>
+    <div class="actions">
+     <button type="button" class="cta sun" data-film="trailer"><svg aria-hidden="true"><use href="#play"/></svg><span data-en>Watch trailer</span><span data-pt>Ver trailer</span></button>
+     <a class="cta navy release" href="https://www.roblox.com/games/80213205259599"><span data-en>Play now on Roblox</span><span data-pt>Jogar agora na Roblox</span></a>
+    </div>
+    <div class="platforms"><span data-en>On Roblox</span><span data-pt>Na Roblox</span><b aria-hidden="true">✦</b>PC <i></i> <span data-en>Mobile</span><span data-pt>Celular</span> <i></i> <span data-en>Controller</span><span data-pt>Controle</span></div>
+   </div>
+   <div class="collection">
+    <div class="flare" aria-hidden="true"></div>
+    <div class="fan">
+     <a href="#album" class="show-card left" data-pick="Mossmane" aria-label="Mossmane"><span class="art"><img src="media/animals/Mossmane-baby.webp" srcset="media/animals/Mossmane-s.webp 326w, media/animals/Mossmane-baby.webp 464w" sizes="(max-width:740px) min(201px,42vw), (max-width:1400px) 22vw,309px" alt="" width="464" height="516"><img class="sign" src="media/icons/Earth.webp" alt="" width="120" height="120"></span><b>Mossmane</b></a>
+     <a href="#album" class="show-card right" data-pick="Glazewing" aria-label="Glazewing"><span class="art"><img src="media/animals/Glazewing-baby.webp" srcset="media/animals/Glazewing-s.webp 326w, media/animals/Glazewing-baby.webp 458w" sizes="(max-width:740px) min(201px,42vw), (max-width:1400px) 22vw,309px" alt="" width="458" height="566"><img class="sign" src="media/icons/Ice.webp" alt="" width="120" height="120"></span><b>Glazewing</b></a>
+     <a href="#album" class="show-card center" data-pick="Kindlepaw" aria-label="Kindlepaw"><span class="art"><img src="media/animals/Kindlepaw-baby.webp" srcset="media/animals/Kindlepaw-s.webp 326w, media/animals/Kindlepaw-baby.webp 537w" sizes="(max-width:740px) min(201px,42vw), (max-width:1400px) 22vw,309px" alt="" width="537" height="610" fetchpriority="high"><img class="sign" src="media/icons/Fire.webp" alt="" width="120" height="120"></span><b>Kindlepaw</b><span class="shimmer" aria-hidden="true"></span></a>
+    </div>
+    <div class="dust" aria-hidden="true">
+     <img class="loot l1" src="media/gems/Water.webp" alt="" width="128" height="171"><img class="loot l2" src="media/gems/Electric.webp" alt="" width="154" height="171"><img class="loot l3" src="media/gems/Magic.webp" alt="" width="166" height="171">
+     <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+    </div>
+   </div>
+  </div>
+  <a class="explore" href="#story" data-label="Explore the guide|Explorar o guia" aria-label="Explore the guide"><svg aria-hidden="true"><use href="#down"/></svg></a>
+ </section>
+
+ <section class="journey" id="story" aria-labelledby="story-title">
+  <div class="journey-pin">
+   <div class="shell story-layout">
+    <div class="story-copy">
+     <span class="flag"><img src="media/ui/pick.webp" width="38" height="38" alt=""><span data-en>How to play</span><span data-pt>Como jogar</span></span>
+     <h2 id="story-title"><span data-en>From rock <br>to <em>rival.</em></span><span data-pt>Da rocha <br>à <em>arena.</em></span></h2>
+     <div class="journey-steps" id="steps" role="group" data-label="Game steps|Etapas do jogo"></div>
+     <div class="step-info" id="step-info" aria-live="off">
+      <h3 id="step-title"><span data-en>Mine</span><span data-pt>Minere</span></h3>
+      <p id="step-copy"><span data-en>Break a rock with your pickaxe. Grab the gem inside.</span><span data-pt>Quebre a rocha com a picareta. Pegue a gema que está lá dentro.</span></p>
+     </div>
+    </div>
+    <figure class="still-frame">
+     <div class="film-window">
+      <img id="step-image" src="media/play/mine.webp" srcset="media/play/mine-s.webp 672w,media/play/mine.webp 1152w" sizes="(max-width:740px) min(540px,84vw), (max-width:1320px) 51vw,668px" width="1152" height="648" loading="lazy" alt="A miner swings a pickaxe at a rock in Cinder Flats">
+      <video id="step-action" muted playsinline preload="none" aria-hidden="true"></video>
+      <span id="step-counter" aria-hidden="true">01 / 06</span>
+     </div>
+     <figcaption><span class="live-dot"></span><span data-en>In-game footage</span><span data-pt>Cenas do jogo</span><button class="plain next-step" type="button" id="step-next"><span data-en>Next</span><span data-pt>Próxima</span><svg aria-hidden="true"><use href="#arrow"/></svg></button></figcaption>
+    </figure>
+   </div>
+  </div>
+ </section>
+
+ <section class="chap album" id="album" aria-labelledby="album-title">
+  <div class="shell">
+   <div class="section-intro">
+    <header>
+     <span class="flag"><img src="media/ui/album.webp" width="38" height="38" alt="" loading="lazy"><span data-en>Animal album</span><span data-pt>Álbum de animais</span></span>
+     <h2 id="album-title"><span data-en>Meet all <em>31.</em></span><span data-pt>Conheça os <em>31.</em></span></h2>
+    </header>
+    <p><span data-en>Pick an animal. See how it changes as it duels, then flip its card to discover its moves.</span><span data-pt>Escolha um animal. Veja como ele muda ao duelar e vire a carta para descobrir seus golpes.</span></p>
+   </div>
+   <div class="filters" id="filters" role="group" data-label="Filter by element|Filtrar por elemento"></div>
+   <div class="binder">
+    <div class="folio roster">
+     <div class="leaf-title"><h3 id="roster-name"><span data-en>All animals</span><span data-pt>Todos os animais</span></h3><output id="roster-total"></output></div>
+     <div id="roster" class="roster-slots" role="group" data-label="Animals on this page|Animais desta página"></div>
+     <div class="page-turn">
+      <button class="icon previous" type="button" id="roster-prev" data-label="Previous album page|Página anterior do álbum"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <div id="pages" class="pages"></div>
+      <button class="icon" type="button" id="roster-next" data-label="Next album page|Próxima página do álbum"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+     </div>
+    </div>
+    <div class="binder-spine" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="folio inspector" id="animal">
+     <div class="leaf-title"><h3 id="animal-name">Kindlepaw</h3><button class="foil" type="button" id="foil" aria-pressed="true"><img src="media/ui/foil.webp" alt="" loading="lazy" width="124" height="124">Foil</button></div>
+     <div class="scene" id="scene">
+      <button type="button" id="card" class="animal-card" aria-pressed="false">
+       <span id="card-action" class="sr"></span>
+       <span class="face front">
+        <span class="portrait"><img alt="" id="hero-animal" src="media/animals/Kindlepaw-baby.webp" width="537" height="610" loading="lazy"></span>
+        <span class="gloss"></span><span class="glints"></span>
+        <span class="token"><img id="animal-token" src="media/icons/Fire.webp" alt="" width="38" height="38" loading="lazy"></span>
+        <span id="card-name"></span><span class="numbers" id="numbers"></span>
+       </span>
+       <span class="face back"><span class="small-crest"><img src="media/icons/Fire.webp" alt="" width="45" height="45" id="move-token" loading="lazy"></span><span id="reverse-name"></span><span id="moves"></span></span>
+      </button>
+     </div>
+     <button id="flip-card" type="button" class="plain"><svg aria-hidden="true"><use href="#turn"/></svg><span id="flip-label"></span></button>
+     <div id="stages" class="stages" role="group" data-label="Evolution stage|Fase da evolução"></div>
+     <a class="plain return-picks" href="#filters"><svg aria-hidden="true"><use href="#down"/></svg><span data-en>Choose another</span><span data-pt>Escolher outro</span></a>
+     <span id="card-summary" class="sr" aria-live="polite"></span>
+    </div>
+   </div>
+   <p class="note album-note"><span data-en>Album illustrations and base stats. Only duels make an animal evolve. At the Elder stage, the adult gets bigger and gains a ring of light.</span><span data-pt>Ilustrações e atributos base do álbum. O animal só evolui em duelos. Na fase Elder, o adulto cresce e ganha um anel de luz.</span></p>
+  </div>
+ </section>
+
+ <section class="chap map" id="map" aria-labelledby="map-title">
+  <div class="shell">
+   <div class="section-intro">
+    <header><span class="flag"><img alt="" width="38" height="38" src="media/ui/mines.webp" loading="lazy"><span data-en>Mine map</span><span data-pt>Mapa da mina</span></span>
+    <h2 id="map-title"><span data-en><em>14 zones.</em> One gate.</span><span data-pt><em>14 zonas.</em> Um portal.</span></h2></header>
+    <p><span data-en>Follow the path to The Arcane Gate. Pick a stop to check the minimum strength for mining and meet the animals of that element.</span><span data-pt>Siga a trilha até The Arcane Gate. Escolha uma parada para ver a força mínima para minerar e os animais daquele elemento.</span></p>
+   </div>
+   <div class="track-wrap">
+    <div class="track" id="track" role="group" data-label="Choose a zone or the portal|Escolha uma zona ou o portal"></div>
+   </div>
+   <div class="zone" id="zone">
+    <figure class="landscape">
+     <img class="place" src="media/map/1.webp" width="1040" height="585" id="place" alt="Mossrock Hollow" loading="lazy">
+     <span id="location-pin" hidden><svg aria-hidden="true"><use href="#down"/></svg></span>
+     <figcaption id="place-caption"></figcaption>
+    </figure>
+    <div class="zone-info" aria-live="polite">
+     <div class="zone-meta"><span id="place-order"></span><span id="place-element"></span></div>
+     <h3 id="place-name">Mossrock Hollow</h3>
+     <p class="required"><img alt="" src="media/ui/strength.webp" width="35" height="35" loading="lazy"><span data-en>Minimum strength</span><span data-pt>Força mínima</span><b id="place-power"></b></p>
+     <div class="residents" id="residents"></div>
+     <button type="button" class="plain" id="place-link"><span data-en>See in album</span><span data-pt>Ver no álbum</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="chap eggs" id="eggs" aria-labelledby="eggs-title">
+  <div class="shell">
+   <div class="section-intro">
+    <header><span class="flag"><img src="media/ui/egg.webp" width="38" height="38" alt="" loading="lazy"><span data-en>Egg lab</span><span data-pt>Laboratório de ovos</span></span>
+    <h2 id="eggs-title"><span data-en>Feed the <em>egg.</em></span><span data-pt>Alimente o <em>ovo.</em></span></h2></header>
+    <p><span data-en>Drag a gem onto the egg or tap it. The first gem sets the element. Each feed here jumps to the next sample level.</span><span data-pt>Arraste uma gema até o ovo ou toque nela. A primeira define o elemento. Aqui, cada gema avança até o próximo nível de exemplo.</span></p>
+   </div>
+   <div class="lab">
+    <div class="incubator" id="incubator">
+     <div class="specimen"><span class="status" id="egg-element" aria-live="polite"></span><button id="reset" class="plain sky-label" type="button"><svg aria-hidden="true"><use href="#reset-icon"/></svg><span data-en>Reset</span><span data-pt>Reiniciar</span></button></div>
+     <div class="pedestal" id="target">
+      <img id="ring" src="media/circles/Fire.webp" loading="lazy" width="670" height="670" alt="">
+      <div class="egg-bob"><img id="shell" src="media/eggs/Fire.webp" loading="lazy" alt="" width="387" height="520"></div>
+      <span class="egg-sparks" id="egg-sparks" aria-hidden="true"></span>
+     </div>
+     <p id="feeding-tip" class="note"></p>
+     <div class="gem-tray" id="gems" role="group" data-label="Gems to feed the egg|Gemas para alimentar o ovo"></div>
+    </div>
+    <div class="odds">
+     <div class="leaf-title">
+      <h3 id="odds-title"><span data-en>Rarity odds</span><span data-pt>Chances de raridade</span></h3><span class="level"><span data-en>Level</span><span data-pt>Nível</span> <output id="egg-level">1</output></span>
+     </div>
+     <div class="ruler" id="level-steps" role="group" data-label="Example egg levels|Níveis de exemplo do ovo"></div>
+     <ul id="rarity" aria-labelledby="odds-title"></ul>
+     <p class="note"><span data-en>Demo only. Nothing hatches here. The bars show the game's base odds at this level. Higher levels change the odds until level 28.</span><span data-pt>Demonstração sem sorteio. As barras mostram as chances básicas do jogo nesse nível. Elas mudam até o nível 28.</span></p>
+    </div>
+   </div>
+   <div class="growth">
+    <div class="measure-copy">
+     <h3><span data-en>Too big for the barn?</span><span data-pt>Será que cabe no celeiro?</span></h3>
+     <p><span data-en>The biggest gem sets the size of your animal. In the arena, everyone returns to normal size.</span><span data-pt>A maior gema define o tamanho do seu animal. Na arena, todos voltam ao tamanho normal.</span></p>
+     <div class="meter-label"><label for="size"><span data-en>Gem size</span><span data-pt>Tamanho da gema</span></label><output id="size-percent" for="size">100%</output></div>
+     <input type="range" min="100" max="1000" step="50" value="100" id="size">
+     <div class="ends"><span>100%</span><span>1000%</span></div>
+     <p class="frequency"><span data-en>Gem odds</span><span data-pt>Chance da gema</span><b id="gem-odds"></b></p>
+    </div>
+    <div class="field" aria-hidden="true">
+     <img class="village" src="media/map/village.webp" width="576" height="324" alt="" loading="lazy">
+     <div class="measure-scale"></div>
+     <img class="sizing" src="media/animals/Kindlepaw-baby.webp" width="537" height="610" loading="lazy" alt="">
+     <img class="shed" src="media/ui/farm.webp" width="124" height="124" loading="lazy" alt="">
+     <div class="size-line"></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="chap mutations" id="mutations" aria-labelledby="mutations-title">
+  <div class="shell">
+   <div class="section-intro">
+    <header><span class="flag"><img src="media/ui/mutation.webp" width="38" height="38" alt="" loading="lazy"><span data-en>Mutation guide</span><span data-pt>Guia de mutações</span></span>
+    <h2 id="mutations-title"><span data-en><em>18</em> ways to glow.</span><span data-pt><em>18</em> jeitos de brilhar.</span></h2></header>
+    <p><span data-en>A mutation changes how an animal looks and how much it earns on the farm. Its duel power stays the same.</span><span data-pt>Uma mutação muda o visual do animal e quanto ele rende na fazenda. O poder de duelo continua o mesmo.</span></p>
+   </div>
+   <div class="aura-area">
+    <div class="aura-visual" id="aura-visual">
+     <div class="aura-effects" id="aura-effects" aria-hidden="true"><div class="halo"></div><div class="satellites"></div><div class="grain"></div></div>
+     <img id="mutation-animal" alt="Kindlepaw" loading="lazy" src="media/animals/Kindlepaw-baby.webp" width="537" height="610">
+     <div class="aura-description" aria-live="polite"><h3 id="mutation-name"></h3><p id="mutation-income"></p></div>
+     <span class="preview-label"><span data-en>Aura illustration</span><span data-pt>Ilustração da aura</span><span aria-hidden="true">·</span><span id="preview-animal">Kindlepaw</span></span>
+    </div>
+    <div id="mutations-pick" class="mutation-grid" role="group" data-label="Pick a mutation|Escolha uma mutação"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="chap rivals" id="duel" aria-labelledby="duel-title">
+  <div class="shell">
+   <div class="section-intro">
+    <header><span class="flag"><img src="media/ui/arena.webp" width="38" height="38" alt="" loading="lazy"><span data-en>Turn-based duels</span><span data-pt>Duelos por turnos</span></span>
+    <h2 id="duel-title"><span data-en>Three <em>vs.</em> three.</span><span data-pt>Três <em>contra</em> três.</span></h2></header>
+    <p><span data-en>Build a team of 3. A coin toss picks who goes first. You never lose an animal in a duel. It only gets tired.</span><span data-pt>Monte um time de 3. A moeda decide quem começa. Você nunca perde um animal em um duelo. Ele só fica cansado.</span></p>
+   </div>
+   <div class="matchup">
+    <div class="wheel" id="wheel" role="group" data-label="Choose an attacking element|Escolha um elemento de ataque">
+     <svg viewBox="0 0 360 360" aria-hidden="true" id="links"></svg>
+     <div class="hub"><img id="active-element" alt="" src="media/icons/Fire.webp" loading="lazy" width="64" height="64"><strong id="element-name"></strong></div>
+    </div>
+    <div class="element-show">
+     <h3><span data-en>Know your elements.</span><span data-pt>Conheça os elementos.</span></h3>
+     <p><span data-en>Choose an element on the wheel to plan your next move.</span><span data-pt>Escolha um elemento na roda para planejar seu próximo golpe.</span></p>
+     <div class="match-details" id="match-details" aria-live="polite"></div>
+     <button type="button" class="plain" id="duel-album"><span data-en>Find matching animals</span><span data-pt>Ver os animais desse elemento</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+   </div>
+   <div class="lineup" id="lineup"></div>
+  </div>
+ </section>
+
+ <section class="chap farm" id="farm" aria-labelledby="farm-title">
+  <div class="shell">
+   <div class="section-intro">
+    <header><span class="flag"><img alt="" src="media/ui/farm.webp" loading="lazy" width="38" height="38"><span data-en>On the farm</span><span data-pt>Na fazenda</span></span>
+    <h2 id="farm-title"><span data-en>Room to <em>grow.</em></span><span data-pt>Espaço para <em>crescer.</em></span></h2></header>
+    <p><span data-en>Give your animals a pen and beds to rest in. Train, dress up your favorites and head back out together.</span><span data-pt>Prepare o cercado e as camas para os animais descansarem. Treine, mude o visual dos favoritos e saia com eles pelo mapa.</span></p>
+   </div>
+   <div class="scrapbook">
+    <div class="farm-kinds" id="activities" role="group" data-label="Farm activities|Atividades na fazenda"></div>
+    <figure class="polaroid">
+     <img id="farm-image" src="media/play/earn.webp" srcset="media/play/earn-s.webp 672w,media/play/earn.webp 1152w" sizes="(max-width:740px) min(540px,84vw), (max-width:1320px) 51vw,668px" width="1152" height="648" loading="lazy" alt="">
+     <figcaption><span class="live-dot"></span><span data-en>In-game footage</span><span data-pt>Cenas do jogo</span></figcaption>
+    </figure>
+   </div>
+  </div>
+ </section>
+
+ <section class="chap cinema" id="cinema" aria-labelledby="cinema-title" hidden>
+  <div class="shell">
+   <div class="marquee">
+    <div class="film-info">
+     <span class="flag"><span data-en>Animated short. Not gameplay.</span><span data-pt>Curta de animação. Não mostra a partida.</span></span>
+     <h2 id="cinema-title"><span data-en>Zero wins. <br><em>One giant.</em></span><span data-pt>Zero vitórias. <br><em>Uma gigante.</em></span></h2>
+     <p><span data-en>Pip brings a giant Kindlepaw to the duel. She’s scared of butterflies. He’s scared of losing again.</span><span data-pt>Pip trouxe uma Kindlepaw gigante para o duelo. Ela tem medo de borboletas. Ele, de perder outra vez.</span></p>
+    </div>
+    <button class="poster" data-film="pip" type="button">
+     <img src="media/birth.webp" id="film-cover" width="1440" height="810" alt="Pip the Undefeated" loading="lazy">
+     <span class="cta sun"><svg aria-hidden="true"><use href="#play"/></svg><span data-en>Watch the short</span><span data-pt>Ver o curta</span></span>
+    </button>
+   </div>
+  </div>
+ </section>
+
+ <section class="chap family" id="parents" aria-labelledby="parents-title">
+  <div class="shell family-layout">
+   <header><span class="flag"><img src="media/ui/friends.webp" alt="" width="38" height="38" loading="lazy">FAQ</span>
+    <h2 id="parents-title"><span data-en>For <em>parents.</em></span><span data-pt>Para <em>pais.</em></span></h2>
+    <p><span data-en>Mine Your Animals and Duel is a Roblox game by grim static for up to 8 players per server.</span><span data-pt>Mine Your Animals and Duel é um jogo da grim static na Roblox para até 8 jogadores por servidor.</span></p>
+   </header>
+   <div class="faq">
+    <details open><summary><span data-en>What do players do?</span><span data-pt>O que os jogadores fazem?</span></summary>
+     <p><span data-en>They mine gems, feed eggs and care for magical animals on a farm. Animals earn in-game money. They evolve by taking part in turn-based duels.</span><span data-pt>Eles mineram gemas, alimentam ovos e cuidam de animais mágicos na fazenda. Os animais rendem dinheiro do jogo e evoluem ao participar de duelos por turnos.</span></p>
+    </details>
+    <details><summary><span data-en>Can players lose an animal in a duel?</span><span data-pt>É possível perder um animal no duelo?</span></summary>
+     <p><span data-en>No. Animals get tired and rest after a defeat. A duel never takes away animals, gems or game money.</span><span data-pt>Não. Os animais se cansam e descansam depois de uma derrota. O jogador mantém os animais, as gemas e o dinheiro do jogo.</span></p>
+    </details>
+    <details><summary><span data-en>Can someone take a gem?</span><span data-pt>Alguém pode pegar uma gema?</span></summary>
+     <p><span data-en>Inside an open mine, another player can knock a carried gem loose with a baton. Both players must have won their first duel. The owner has three seconds to pick it up first, then a player with empty hands can take it. A gem is safe as soon as its carrier leaves the mine. Eggs and animals stay safe.</span><span data-pt>Dentro da mina aberta, outro jogador pode derrubar a gema que você carrega com um bastão. Os dois precisam ter vencido o primeiro duelo. O dono tem três segundos de prioridade para pegá-la de volta. Depois, quem estiver de mãos vazias pode pegá-la. A gema fica segura ao sair da mina. Ovos e animais estão sempre protegidos.</span></p>
+    </details>
+    <details><summary><span data-en>Are there purchases?</span><span data-pt>Há compras no jogo?</span></summary>
+     <p><span data-en>You can play the whole game for free. Purchases with Robux are optional. They include passes and tools such as the Meteor pickaxe. Some items, like the Mystery Egg, give a random result. The game shows the odds before purchase. Availability depends on the player’s region and account.</span><span data-pt>Você pode jogar o jogo inteiro de graça. As compras com Robux são opcionais e incluem passes e ferramentas como a picareta Meteor. Alguns itens, como o Mystery Egg, dão um resultado aleatório. O jogo mostra as chances antes da compra. A disponibilidade depende da região e da conta do jogador.</span></p>
+    </details>
+    <details><summary><span data-en>Is there chat?</span><span data-pt>Tem chat?</span></summary>
+     <p><span data-en>The game has no chat of its own. Roblox chat may be available depending on the player's account and settings.</span><span data-pt>O jogo não tem chat próprio. O chat da Roblox pode estar disponível dependendo da conta e das configurações do jogador.</span></p>
+    </details>
+    <details><summary><span data-en>How do hatching odds work?</span><span data-pt>Como funcionam as chances do ovo?</span></summary>
+     <p><span data-en>The game shows the odds for each rarity. The level of the egg affects those odds. Each hatch is a new draw. An average does not guarantee a result.</span><span data-pt>O jogo exibe as chances de cada raridade. O nível do ovo influencia essas chances. Cada ovo é um novo sorteio. Uma média não garante um resultado.</span></p>
+     <a class="plain" href="#eggs"><span data-en>See example odds</span><span data-pt>Ver exemplos de chances</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </details>
+   </div>
+  </div>
+ </section>
+ <section class="community" id="community" aria-labelledby="news-title">
+  <div class="shell news">
+   <img class="buddy" src="media/animals/Boltbun-young.webp" alt="" loading="lazy" width="400" height="400">
+   <div class="invitation">
+    <h2 id="news-title"><span data-en>Follow <em>grim static.</em></span><span data-pt>Acompanhe a <em>grim static.</em></span></h2>
+    <p id="release-note"><span data-en>Find game news in our Roblox community.</span><span data-pt>Acompanhe as novidades do jogo na nossa comunidade Roblox.</span></p>
+    <div class="actions">
+     <a class="cta sun" href="https://www.roblox.com/communities/718909585" rel="noopener noreferrer" target="_blank"><span data-en>Roblox community</span><span data-pt>Comunidade Roblox</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+     <a class="cta navy" id="discord" hidden rel="noopener noreferrer" target="_blank">Discord<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+   </div>
+   <img class="buddy" src="media/animals/Glazewing-young.webp" alt="" loading="lazy" width="400" height="400">
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="shell foot">
+  <a class="studio" href="../index.html"><img src="../media/Logo.svg" width="1200" height="340" loading="lazy" alt="grim static"></a>
+  <div class="foot-links">
+   <a href="#parents"><span data-en>For parents</span><span data-pt>Para pais</span></a>
+   <a href="#community"><span data-en>Community</span><span data-pt>Comunidade</span></a>
+   <a href="#top" class="plain"><span data-en>Back to top</span><span data-pt>Voltar ao topo</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+  </div>
+ </div>
+</footer>
+<dialog id="screen" aria-labelledby="film-title">
+ <div class="screen-head"><h2 id="film-title"></h2><button class="icon exit" id="exit" data-label="Close video|Fechar vídeo" type="button" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+ <div class="player"><video id="player" preload="none" playsinline controls></video></div>
+ <p id="film-note"></p>
+</dialog>
+</body>
+</html>

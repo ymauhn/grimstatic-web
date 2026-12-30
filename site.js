@@ -1,6 +1,33 @@
 'use strict';
 const doc=document.documentElement, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const hero=$('.hero'), pan=$('.pan'), rail=$('.rail'), nav=$('#nav'), menu=$('#menu'), motion=$('#motion');
+const releases=window.StaticRelease||{};
+const gameOpen=releases.publicGame===true&&releases.startPlace==='126023582447921';
+const now=Date.now();
+const holiday=gameOpen&&releases.hollyMall===true&&now>=Date.parse('2026-12-25T00:00:00-03:00')&&now<Date.parse('2027-01-06T00:00:00-03:00');
+const programme=gameOpen?['night-shift','dose','one-more-round']:['launch','dose','loop'];
+function updateFilm(id,slug,duration,en,pt){
+ const card=$('#film'+id), still='media/'+slug+'.webp';
+ card.querySelector('video').poster=still;
+ card.querySelector('.cover img').src=still;
+ card.querySelector('.credits span').textContent=duration;
+ card.querySelector('p[data-en]').textContent=en;
+ card.querySelector('p[data-pt]').textContent=pt;
+}
+if(gameOpen){
+ updateFilm(0,'night-shift','01:01','Night Shift · Gameplay captured in test sessions. Includes the seasonal Holly Mall map.','Night Shift · Partidas de teste com o mapa sazonal Shopping Azevinho.');
+ updateFilm(2,'one-more-round','00:28','Animated short · The Scientist promised to stop. Nobody asked the bat.','Curta animado · O Cientista prometeu parar. Esqueceu de combinar com o morcego.');
+}
+if(holiday){
+ programme.push('sleigh-bells');
+ doc.classList.add('holidays');
+ $('.switch').append($('#holiday-tab').content.cloneNode(true));
+ rail.append($('#holiday-film').content.cloneNode(true));
+ rail.setAttribute('aria-label','Night Shift, The Dose, One More Round, Sleigh Bells');
+ $('.round-intro .kicker [data-en]').textContent='Five base maps + Holly Mall';
+ $('.round-intro .kicker [data-pt]').textContent='Cinco mapas + Shopping Azevinho';
+ $('.round-tally b').textContent='05';
+}
 const cards=$$('.film'), vids=$$('.film video'), tabs=$$('[data-slide]'), reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let gun=0,paused=reduced.matches,selected=0;
 function showMenu(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))}
@@ -9,8 +36,8 @@ nav.onclick=()=>showMenu(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')showMenu(false)});
 document.addEventListener('click',e=>{if(!e.target.closest('header'))showMenu(false)});
 function soundOff(){const a=$('#sfx');a.pause();a.currentTime=0;$('.listen').classList.remove('playing')}
-function silence(except){for(const v of $$('video:not(#aura),audio'))if(v!==except)v.pause()}
-for(const v of $$('video:not(#aura),audio'))v.addEventListener('play',()=>silence(v));
+function silence(except){for(const v of $$('video:not(#aura):not(.round-screen video),audio'))if(v!==except)v.pause()}
+for(const v of $$('video:not(#aura):not(.round-screen video),audio'))v.addEventListener('play',()=>silence(v));
 const shots = [
  ['lobby-livre','CientistaComemora','Acampamento','Base camp','Sente no banco e marque que está pronto para jogar com a equipe.','Take a seat and ready up with your squad.'],
  ['escolha','Medalha','Personagens','Characters','Compare as vantagens do Cientista e do Militar antes de sair da base.','Compare the Scientist and the Soldier before you head out.'],
@@ -63,6 +90,7 @@ function chooseScreen(n,change=true){
  Array.from(stops.children).forEach(i=>i.setAttribute('aria-pressed',String(i===btn)));
  if(change&&stops.scrollWidth>stops.clientWidth)stops.scrollTo({left:btn.offsetLeft-(stops.clientWidth-btn.offsetWidth)*.5,behavior:paused?'instant':'smooth'});
  $('#screenCount').textContent=pad(1+screenNo)+' / '+pad(shots.length);
+ if(film&&!clip.poster)clip.poster=clip.dataset.poster;
  if(!film){clip.pause();still.src='media/game/'+key+'.webp';still.alt=pick(pt,en)}
  still.hidden=film;$('.expand').hidden=film;clip.hidden=!film;
  $('.caption').textContent=pick(desc,description);
@@ -196,7 +224,7 @@ function rack(i,swing=true){
  $('.listen').hidden=!hear;
  $('.listen span').textContent=group==='fresh'?pick('Ouvir disparo','Hear it fire'):pick('Ouvir arma','Play sound');
  const desc={
-  fresh:['Em desenvolvimento','In development'],
+  fresh:gameOpen?['Armas em destaque','Featured weapons']:['Em desenvolvimento','In development'],
   special:['Armas especiais','Special weapons'],
   melee:['Combate corpo a corpo','Close combat'],
   energy:['Armas de energia','Energy weapons'],
@@ -214,13 +242,23 @@ $('.listen').onclick=()=>{const a=$('#sfx');soundOff();a.src='media/arsenal/'+co
 $('#sfx').onended=$('#sfx').onpause=()=>$('.listen').classList.remove('playing');
 function setSlide(i){
  selected=i;cards.forEach((card,j)=>{card.classList.toggle('active',i===j);tabs[j].setAttribute('aria-pressed',String(i===j));if(j!==i){vids[j].pause();card.querySelector('.cover').hidden=false}});
- $('[data-jump="-1"]').disabled=i===0;$('[data-jump="1"]').disabled=i===1;
+ $('[data-jump="-1"]').disabled=i===0;$('[data-jump="1"]').disabled=i===cards.length-1;
 }
-function move(i,instant=false){const x=Math.max(0,Math.min(1,i));setSlide(x);rail.scrollTo({left:x*(rail.scrollWidth-rail.clientWidth),behavior:instant||paused?'instant':'smooth'})}
+function targetLeft(i){
+ const card=cards[i];
+ const left=card.offsetLeft-cards[0].offsetLeft;
+ return Math.min(rail.scrollWidth-rail.clientWidth,Math.max(0,i===0?0:i===cards.length-1?rail.scrollWidth:left-(rail.clientWidth-card.offsetWidth)/2+cards[0].offsetLeft-rail.offsetLeft));
+}
+function nearestFilm(){
+ let match=0,dist=Infinity;
+ cards.forEach((card,i)=>{const d=Math.abs(rail.scrollLeft-targetLeft(i));if(d<dist){match=i;dist=d}});
+ return match;
+}
+function move(i,instant=false){const x=Math.max(0,Math.min(cards.length-1,i));setSlide(x);rail.scrollTo({left:targetLeft(x),behavior:instant||paused?'instant':'smooth'})}
 let settle;
 rail.addEventListener('scroll',()=>{let f=Math.min(1,Math.max(0,rail.scrollLeft/Math.max(rail.scrollWidth-rail.clientWidth,1)));
- $('.scrub').style.setProperty('--pos',f*100+'%');clearTimeout(settle);settle=setTimeout(()=>setSlide(Number(f>.5)),115)},{passive:true});
-rail.addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowLeft'?0:1)}});
+ $('.scrub').style.setProperty('--pos',f*(cards.length-1)*100+'%');clearTimeout(settle);settle=setTimeout(()=>setSlide(nearestFilm()),115)},{passive:true});
+rail.addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(selected+(e.key==='ArrowLeft'?-1:1))}});
 tabs.forEach((b,i)=>b.onclick=()=>move(i));
 $$('[data-jump]').forEach(b=>b.onclick=()=>move(selected+Number(b.dataset.jump)));
 function play(i,focus=false){
@@ -234,22 +272,106 @@ $('#introJump').onclick=e=>{e.preventDefault();const short=matchMedia('(orientat
  move(1,short);
  const target=short?cards[1].querySelector('.projection'):$('#game');
  target.scrollIntoView({behavior:paused?'instant':'smooth',block:short?'center':'start',inline:'nearest'})};
+// Track files work in a browser and in the offline preview.
+if(gameOpen){
+ $('#liveLink').href='https://www.roblox.com/games/'+releases.startPlace;
+ $('#liveLink').hidden=false;$('.launch').classList.add('live');
+ $('.test [data-en]').textContent=holiday?'Holly Mall • Through Jan 5':'On Roblox';
+ $('.test [data-pt]').textContent=holiday?'Shopping Azevinho • Até 5 jan':'No Roblox';
+}
+$('#nextworld').hidden=!releases.minePageReady;
+const releaseFile=(file,slug)=>gameOpen&&slug!=='dose'?file+'?edition=dec25':file;
+const fileCaptions=window.StaticCaptions||{};
+const blobs=new Map();
+function tracks(v,slug,l){
+ const prev=v.querySelector('track');
+ if(prev&&prev.srclang===l)return;
+ const on=(gameOpen&&l==='pt')||prev?.track.mode==='showing';
+ const path=slug+'-'+l+'.vtt';
+ if(prev)prev.remove();
+ const track=document.createElement('track');
+ track.kind='captions';track.srclang=l;track.label=l==='en'?'English':'Português (BR)';
+ if(location.protocol==='file:'&&fileCaptions[path]){
+  if(!blobs.has(path))blobs.set(path,URL.createObjectURL(new Blob([fileCaptions[path]],{type:'text/vtt'})));
+  track.src=blobs.get(path);
+ }else track.src=releaseFile('media/'+path,slug);
+ v.appendChild(track);if(on){track.default=true;track.track.mode='showing'}
+}
+function screenings(lang){
+ const l=lang==='en'?'en':'pt';
+ programme.forEach((slug,i)=>{
+  const v=vids[i],source=releaseFile('media/'+slug+(i===1||gameOpen?'':'-'+l)+'.mp4',slug);
+  if(v.getAttribute('src')!==source){
+   const at=v.currentTime,playing=!v.paused,position=at>0&&at<v.duration-.05;
+   v.src=source;
+   if(position)v.addEventListener('loadedmetadata',()=>{if(v.getAttribute('src')===source)v.currentTime=at},{once:true});
+   if(playing)v.play().catch(()=>{});else if(!position)cards[i].querySelector('.cover').hidden=false;
+  }
+  tracks(v,slug,l);
+  if(i===1)v.setAttribute('aria-label',pick('A Dose','The Dose'));
+ });
+ $('#visitMine').setAttribute('href','mine-your-animals-and-duel/'+(location.protocol==='file:'?'index.html':'')+'?lang='+l);
+}
+// Every loop below comes from the private playtest, with its UI and no sound.
+const maps=[
+ ['pump',4,'Estação de Bombeamento 7','Pump Station 7','Sem chefe','No boss','Um cano de cada lado. Um colega recarregando. Quem ficou de olho na janela?','Pipes on both sides. Your teammate is reloading. Who’s watching the window?'],
+ ['school',8,'Colégio Pinheiral','Pinewood High','O Capitão','The Captain','O sinal tocou. Cruze a fileira de armários e desvie da investida no campo.','The bell rang. Get past the lockers and dodge a charge on the field.'],
+ ['hospital',8,'Hospital Vale Sereno','Serene Vale Hospital','A Plantonista','The Night Nurse','Quando o corredor ficar quieto, olhe para o teto. O plantão dela nunca acabou.','When the hall goes quiet, check the ceiling. Her shift never ended.'],
+ ['stop',8,'Posto Serra Alta','High Ridge Stop','Bomba e Guincho','Pump and Tow','Um gancho na frente. Uma mangueira às suas costas. Os irmãos ainda estão de plantão.','A hook in front of you. A hose at your back. The brothers are still on the night shift.'],
+ ['cinema',8,'Cine Aurora','Aurora Picture House','O Lanterninha','The Usher','O último espectador já foi embora. Agora tem alguém olhando da tela para você.','The last guest left hours ago. Now someone is watching you from the screen.']
+];
+if(holiday)maps.push(['holly',8,'Shopping Azevinho','Holly Mall','Velho Noel','Old Nick','Procure os presentes no Mercado e na Lanchonete. Na rodada 15, desvie da investida do Noel.','Find the gifts in the market and the diner. Dodge Old Nick’s charge on wave 15.']);
+let mapIdx=holiday?maps.length-1:0,visibleMap=false,roundStop=!!navigator.connection?.saveData,override=false;
+const mv=$('.round-screen video'),toggle=$('.round-toggle'),picks=$('#round-picks');
+const buttons=maps.map((m,i)=>{
+ const b=document.createElement('button');b.type='button';b.className='round-pick';
+ b.innerHTML='<small aria-hidden="true">0'+(i+1)+'</small><span></span>';picks.appendChild(b);
+ b.setAttribute('aria-controls','round-live');b.onclick=()=>selectMap(i);
+ b.onkeydown=e=>{
+  const n=['ArrowLeft','ArrowUp'].includes(e.key)?-1:(['ArrowRight','ArrowDown'].includes(e.key)?1:0);
+  if(!n)return;
+  e.preventDefault();const idx=(i+n+maps.length)%maps.length;buttons[idx].focus();selectMap(idx)
+ };
+ return b
+});
+function labelMotion(){
+ const stop=!mv.paused;
+ const label=stop?pick('Pausar','Pause'):pick('Ver cena','Play clip');
+ toggle.textContent=(stop?'Ⅱ ':'▶ ')+label;
+ toggle.setAttribute('aria-label',label+' • '+buttons[mapIdx].querySelector('span').textContent);
+}
+function mapMotion(){
+ if(!visibleMap||document.hidden||roundStop||(paused&&!override)){mv.pause();labelMotion();return}
+ const url='media/round/'+maps[mapIdx][0]+'.mp4';
+ if(mv.getAttribute('src')!==url)mv.src=url;
+ mv.muted=true;mv.play().catch(labelMotion)
+}
+function selectMap(idx){
+ const [key,num,pt,en,bpt,ben,spt,sen]=maps[idx];
+ const changed=idx!==mapIdx;mapIdx=idx;
+ buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===idx));b.querySelector('span').textContent=pick(maps[i][2],maps[i][3])});
+ $('#round-people').textContent='1–'+num+pick(' jogadores',' players');
+ $('#round-boss').textContent=pick(bpt,ben);$('#round-copy').textContent=pick(spt,sen);
+ if(changed||!mv.poster){
+  override=false;mv.pause();mv.removeAttribute('src');mv.poster='media/round/'+key+'.webp';mv.load();
+  if(changed&&!paused)mv.animate([{opacity:.3,transform:'scale(1.04)'},{opacity:1,transform:'none'}],{duration:330,easing:'ease-out'});
+ }
+ labelMotion();mapMotion()
+}
+toggle.onclick=()=>{roundStop=!mv.paused;override=!roundStop;mapMotion()};
+for(const e of ['play','pause','error'])mv.addEventListener(e,labelMotion);
+new IntersectionObserver(([e])=>{visibleMap=e.isIntersecting;mapMotion()},{threshold:0.18}).observe(mv);
+document.addEventListener('visibilitychange',mapMotion);
 function language(lang){
  doc.lang=lang;showMenu(false);
  if(location.protocol!=='file:'){let u=new URL(location.href);u.searchParams.set('lang',lang==='en'?'en':'pt');history.replaceState(null,'',u)}
  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
- const v=vids[0],src='media/launch-'+(lang==='en'?'en':'pt')+'.mp4';
- if(v.getAttribute('src')!==src){
-  const at=v.currentTime,playing=!v.paused;v.src=src;
-  if(at>0&&at<59.9)v.addEventListener('loadedmetadata',()=>{v.currentTime=at},{once:true});
-  if(playing)v.play().catch(()=>{});else $('#preview').hidden=false
- }
+ screenings(lang);selectMap(mapIdx);
  makeScreens();makeTokens();paintGroups();rack(gun,false);
 }
 $$('[data-lang]').forEach(b=>b.onclick=()=>language(b.dataset.lang));
 const qp=new URLSearchParams(location.search).get('lang');
 language(qp==='pt'||(!qp&&navigator.language.toLowerCase().startsWith('pt'))?'pt-BR':'en');
-const track=document.createElement('track');track.label='English';track.kind='captions';track.srclang='en';track.src=location.protocol==='file:'?URL.createObjectURL(new Blob(["WEBVTT\n\n00:00:00.100 --> 00:00:02.720\n[Chalk scratches across the board.]\n\n00:00:02.840 --> 00:00:04.860\n[A low growl builds.]\n\n00:00:05.020 --> 00:00:07.120\n[The window shatters. Zombies snarl.]\n\n00:00:07.520 --> 00:00:10.700\n[Footsteps pound down the hall.]\n\n00:00:10.880 --> 00:00:14.600\n[The growls close in.]\n\n00:00:15.000 --> 00:00:16.520\n[Heavy breathing]\n\n00:00:16.660 --> 00:00:18.760\nSyringe label — DAWN\n\n00:00:19.000 --> 00:00:21.980\n[A heartbeat under the music]\n\n00:00:22.100 --> 00:00:24.440\n[High whine, then a burst of laughter]\n\n00:00:24.700 --> 00:00:29.500\n[The music swells over muffled growls.]\n\n00:00:30.000 --> 00:00:33.740\n[Electricity crackles.]\n\n00:00:33.900 --> 00:00:36.100\n[A blast of energy]\n\n00:00:37.100 --> 00:00:40.150\n[The scientist cackles.]\n\n00:00:41.200 --> 00:00:43.800\n[The weapon clicks.]\n\n00:00:45.500 --> 00:00:47.840\n[Manic laughter]\n\n00:00:48.000 --> 00:00:52.520\n[Rapid gunfire and popping sounds]\n"],{type:'text/vtt'})):'media/dose-en.vtt';vids[1].appendChild(track);
 setSlide(0);
 const dust=$('#dust'), ctx=dust.getContext('2d'), foreground=$$('.layer'), studio=$('#studio');
 let mx=0,my=0,tx=0,ty=0,last=0,offsetY=0,hot=true;
@@ -290,12 +412,15 @@ function animate(ms){
  requestAnimationFrame(animate)
 }
 function motionState(){
+ override=false;mapMotion();
  playAura();if(paused)clip.pause();doc.classList.toggle('still',paused);motion.setAttribute('aria-pressed',String(paused));motion.querySelector('b').textContent=paused?'▶':'Ⅱ';motion.setAttribute('aria-label',paused?'Resume motion / Retomar movimento':'Pause motion / Pausar movimento');
  if(paused){pan.style.transform='none';foreground.forEach(im=>im.style.transform='none')}
  scrollWork()
 }
 motion.onclick=()=>{paused=!paused;motionState()};reduced.addEventListener('change',()=>{paused=reduced.matches;motionState()});
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.target===hero){hot=e.isIntersecting}else if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}}),{rootMargin:'60px'});
+const studioArt=new IntersectionObserver(list=>{if(list.some(e=>e.isIntersecting)){studio.classList.add('near');studioArt.disconnect()}},{rootMargin:'650px'});
+studioArt.observe(studio);
 obs.observe(hero);$$('.rise').forEach(el=>obs.observe(el));doc.classList.add('has-js');
 window.addEventListener('resize',resize);window.addEventListener('scroll',scrollWork,{passive:true});resize();motionState();requestAnimationFrame(animate);
 // Logo sting waits for the poster and the title face. Slow loads never lock navigation.
