@@ -1,7 +1,7 @@
 // Fill placeId only when public. Leave discord blank until an invitation is approved.
 window.AnimalRelease = Object.freeze({
   "placeId": "80213205259599",
-  "discord": "",
+  "discord": "https://discord.com/invite/KANecuWK4a",
   "trailer": "media/trailer.mp4?v=dec30",
   "trailerIsGameplay": false,
   "trailerPoster": "",

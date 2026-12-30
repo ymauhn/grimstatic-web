@@ -56,6 +56,7 @@ html[data-mundo=meio] .launch{flex-wrap:wrap;gap:12px 14px}
 .curtas li p{margin:12px 2px 0;font-size:16px;line-height:1.3;font-weight:700;text-wrap:balance}
 .curtas .topo{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:clamp(20px,2.6vw,38px)}
 .curtas .setas{display:flex;gap:10px;flex:none}
+@media(max-width:339px){.curtas .topo{flex-wrap:wrap}}
 .wrap .curtas{padding:clamp(56px,6.4vw,108px) var(--pad);border-top:1px solid var(--line);--canto:0px}
 .wrap .curtas h2{font:400 clamp(44px,6.4vw,104px)/.98 var(--head);text-transform:uppercase}
 .chap.curtas{--toque:#ffd735;--canto:20px}

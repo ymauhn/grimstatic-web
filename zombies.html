@@ -24,7 +24,7 @@ if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduce
   window.bootGuard = setTimeout(() => root.classList.remove('boot','arrival'), 4300);
 }
 </script>
-<link rel="stylesheet" href="site.css?v=dec30"><link rel="stylesheet" href="mundo.css?v=dec30"></head><body id="top"><a class="jump-main" href="#game"><span data-en>Skip to films</span><span data-pt>Ir para os vídeos</span></a>
+<link rel="stylesheet" href="site.css?v=dec30"><link rel="stylesheet" href="mundo.css?v=dec30b"></head><body id="top"><a class="jump-main" href="#game"><span data-en>Skip to films</span><span data-pt>Ir para os vídeos</span></a>
 <div class="boot-screen" id="splash">
  <div class="signal" aria-hidden="true"></div>
  <div class="signature">
@@ -170,25 +170,9 @@ if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduce
 <p class="body" data-pt>Entre na comunidade Grim Static na Roblox para acompanhar novidades e eventos. Encontre seu time ou seu próximo duelo no Discord.</p></div>
 <ul class="channels">
 <li><a href="https://www.roblox.com/communities/718909585/Grim-Static" target="_blank" rel="noopener noreferrer"><strong>Roblox <span aria-hidden="true">↗</span></strong><small data-en>Join the community</small><small data-pt>Entrar na comunidade</small></a></li>
-<li data-invite-until="2027-01-13T00:00:00-03:00"><a href="https://discord.com/invite/GqEU2upXA" target="_blank" rel="noopener noreferrer"><strong>Discord <span aria-hidden="true">↗</span></strong><small data-en>Join the Grim Static server</small><small data-pt>Entrar no servidor da Grim Static</small></a></li>
+<li><a href="https://discord.com/invite/KANecuWK4a" target="_blank" rel="noopener noreferrer"><strong>Discord <span aria-hidden="true">↗</span></strong><small data-en>Join the Grim Static server</small><small data-pt>Entrar no servidor da Grim Static</small></a></li>
 </ul>
-<script>
-(() => {
-  const link = document.querySelector('[data-invite-until]');
-  if (!link) return;
-  function checkInvite() {
-    if (Date.now() < Date.parse(link.dataset.inviteUntil)) return;
-    link.hidden = true;
-    link.querySelector('a').removeAttribute('href');
-    const section = document.querySelector('#community');
-    section.querySelector('p[data-en]').textContent = 'Join the Grim Static community on Roblox for updates and events.';
-    section.querySelector('p[data-pt]').textContent = 'Entre na comunidade Grim Static na Roblox para acompanhar novidades e eventos.';
-  }
-  checkInvite();
-  window.addEventListener('pageshow', checkInvite);
-  document.addEventListener('visibilitychange', checkInvite);
-})();
-</script></section>
+</section>
 </main>
 <footer><div class="foot"><img src="media/Simbolo.svg" alt="">grim static</div><a href="#top"><span data-en>Back to top ↑</span><span data-pt>Voltar ao topo ↑</span></a></footer>
 </div>
