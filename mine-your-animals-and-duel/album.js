@@ -899,6 +899,7 @@
   let opener;
   const localCaptions = [];
   function setupRelease() {
+    for (const chapter of document.querySelectorAll('[data-until]')) if (Date.now() > chapter.dataset.until * 1000) chapter.remove();
     const publicGame = /^[1-9]\d{2,19}$/.test(release.placeId);
     const join = $('a.release');
     if (publicGame) {

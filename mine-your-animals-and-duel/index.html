@@ -26,7 +26,8 @@
 </script>
 <link rel="preload" href="media/identity.webp" as="image" imagesrcset="media/identity-s.webp 700w, media/identity.webp 1232w" imagesizes="(max-width:740px) min(408px,86vw), (max-width:1400px) 42vw,580px">
 
-<link rel="stylesheet" href="album.css">
+<link rel="stylesheet" href="album.css?v=dec30">
+<link rel="stylesheet" href="../mundo.css?v=dec30">
 <script>
   const chosenLanguage = new URLSearchParams(location.search).get('lang');
   document.documentElement.lang = (chosenLanguage === 'pt' || (!chosenLanguage && /^pt/i.test(navigator.language))) ? 'pt-BR' : 'en';
@@ -34,7 +35,8 @@
 </script>
 <script src="guide.js" defer></script>
 <script src="release.js" defer></script>
-<script src="album.js" defer></script>
+<script src="album.js?v=dec30" defer></script>
+<script src="../mundo.js?v=dec30" defer></script>
 </head>
 <body id="top">
 <a class="jump" href="#story"><span data-en>Skip to the game guide</span><span data-pt>Ir ao guia do jogo</span></a>
@@ -103,6 +105,24 @@
    </div>
   </div>
   <a class="explore" href="#story" data-label="Explore the guide|Explorar o guia" aria-label="Explore the guide"><svg aria-hidden="true"><use href="#down"/></svg></a>
+ </section>
+
+ <section class="chap newyear" id="newyear" aria-labelledby="newyear-title" data-until="1799222400">
+  <img class="night" src="media/new-year.webp" srcset="media/new-year-s.webp 960w, media/new-year.webp 1920w" sizes="(max-width:740px) 160vw, 100vw" alt="" width="1920" height="1080" loading="lazy">
+  <div class="shell">
+   <span class="flag"><span data-en>New Year update · Until January 5</span><span data-pt>Ano-Novo · Até 5 de janeiro</span></span>
+   <h2 id="newyear-title"><span data-en>A meteor every <em>half hour.</em></span><span data-pt>Um meteoro a cada <em>meia hora.</em></span></h2>
+   <ul>
+   <li><h3><span data-en>Meteor</span><span data-pt>Meteoro</span></h3><p><span data-en>It lands on the plaza at :00 and :30. Break it with the whole server and earn gems.</span><span data-pt>Cai na praça em :00 e :30. Quebre com o servidor inteiro e ganhe gemas.</span></p></li>
+   <li><h3><span data-en>Titan</span><span data-pt>Titan</span></h3><p><span data-en>Fuse three of the same animal, same rarity, into one giant that earns more than the three.</span><span data-pt>Funda três animais iguais, da mesma raridade, num gigante que rende mais que os três.</span></p></li>
+   <li><h3><span data-en>New Year Egg</span><span data-pt>Ovo de Ano-Novo</span></h3><p><span data-en>One is a gift. Every meteor you help with gives you another.</span><span data-pt>Um é presente. Cada meteoro em que você ajuda dá outro.</span></p></li>
+   <li><h3><span data-en>Fireworks</span><span data-pt>Fogos</span></h3><p><span data-en>27 midnights around the world, one every hour from December 31, 10:00 UTC.</span><span data-pt>27 meias-noites pelo mundo, uma por hora, desde as 7h de 31 de dezembro (Brasília).</span></p></li>
+   </ul>
+   <div class="actions">
+    <a class="cta sun" href="https://www.roblox.com/events/1652173841119707783" rel="noopener noreferrer" target="_blank"><span data-en>See the event</span><span data-pt>Ver o evento</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="cta navy" href="https://www.roblox.com/games/80213205259599" rel="noopener noreferrer" target="_blank"><span data-en>Play now on Roblox</span><span data-pt>Jogar agora na Roblox</span></a>
+   </div>
+  </div>
  </section>
 
  <section class="journey" id="story" aria-labelledby="story-title">
@@ -320,6 +340,14 @@
      <span class="cta sun"><svg aria-hidden="true"><use href="#play"/></svg><span data-en>Watch the short</span><span data-pt>Ver o curta</span></span>
     </button>
    </div>
+  </div>
+ </section>
+
+ <section class="chap curtas" id="shorts" data-jogo="mine" data-pasta="../media/curtas/" aria-labelledby="shorts-title">
+  <div class="shell">
+   <div class="topo"><div><span class="flag">Shorts</span><h2 id="shorts-title"><span data-en>Tiny <em>tales.</em></span><span data-pt>Historinhas <em>rápidas.</em></span></h2></div>
+   <div class="setas"><button type="button" data-anda="-1" aria-label="Previous / Anterior"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" data-anda="1" aria-label="Next / Próximo"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
+   <ul tabindex="0" aria-label="Shorts"></ul>
   </div>
  </section>
 

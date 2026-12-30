@@ -171,6 +171,20 @@ p{font-size:clamp(1rem,1.3vw,1.23rem);text-wrap:pretty}
 .next-step{margin-left:auto;color:var(--blue);letter-spacing:0;text-transform:none}
 :root.still .journey{min-height:auto}
 :root.still .journey-pin{position:relative;top:0;min-height:auto;padding-block:90px 100px}
+/* New Year event: the page drops this chapter by itself after data-until (guide.js) */
+.newyear{--edge:#0a1026;--accent:#ffe34b;--kicker:#ffe34b;color:#fff;background:#0a1026;text-align:center;overflow-x:clip}
+#newyear{padding-top:0}
+.newyear .night{display:block;width:100%;height:min(56.25vw,78vh);object-fit:cover;object-position:50% 12%;mask-image:linear-gradient(#000 80%,transparent)}
+.newyear .shell{position:relative;margin-top:-22px}
+.newyear ul{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:clamp(24px,3vw,40px) 0;list-style:none;text-align:left}
+.newyear li{padding:20px 20px 22px;border-radius:16px;background:#1a2450}
+.newyear h3{margin-bottom:8px;font-size:1.5rem;color:var(--gold)}
+.newyear li p{color:#dfe8ff}
+.newyear .actions{justify-content:center}
+@media(max-width:980px){.newyear ul{grid-template-columns:1fr 1fr}}
+@media(max-width:740px){.newyear .night{height:92vw;object-position:15% 0}}
+@media(max-width:520px){.newyear ul{grid-template-columns:1fr}.newyear li{padding:16px 18px}}
+
 /* Collection */
 .album{--accent:#ffda3c;--edge:#164ab3;--kicker:#ffdf54;--detail:#f2f9ff;color:#fff;background:linear-gradient(#164ab3 0%,transparent 38%,#173781e6 100%),radial-gradient(#347de5 1.4px,transparent 1.5px) 0 0/14px 14px,#1e5ecd}
 .filters{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding-bottom:21px}
