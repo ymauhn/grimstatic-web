@@ -28,8 +28,10 @@ html[data-mundo=meio] .launch{flex-wrap:wrap;gap:12px 14px}
  html[data-linha=pe][data-mundo=meio] .hook{font-size:2.65vw}html[data-linha=pe][data-mundo=meio] .platforms{display:none}
  html[data-linha=pe] .collection{translate:none}
  html[data-linha=deitada] .heroArt,html[data-linha=deitada] .collection{translate:none}
- html[data-linha=deitada] .hero h1 span+span{display:inline-block}html[data-linha=deitada] .hero h1 span:last-child{margin-left:.2em}
- html[data-linha=deitada] .hero h1{font-size:min(14.4vw,8.4svh)}
+ html[data-linha=deitada] .hero h1 span+span{display:inline-block}html[data-linha=deitada] .hero h1 span:nth-child(2){margin-right:.2em}
+ /* cqw: a largura que sobra ao lado da barra de rolagem; com vw, no computador a janela estreita quebrava em três linhas */
+ html[data-linha=deitada] .heroCopy{container-type:inline-size}
+ html[data-linha=deitada] .hero h1{font-size:min(14.4vw,8.4svh);font-size:min(14.4vw,8.4svh,16.3cqw)}
  html[data-linha=deitada][data-mundo=meio] .heroCopy{max-width:none}
  html[data-linha=deitada][data-mundo=meio] .hero{height:calc(50svh - var(--bar));min-height:0;padding-bottom:26px}
  html[data-linha=deitada][data-mundo=meio] .heroArt{height:78%;min-height:0}
